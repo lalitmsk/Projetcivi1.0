@@ -1,6 +1,6 @@
 import ifcopenshell
-file_path="sample_projects/house.ifc"
-model=ifcopenshell.open(C:\Users\ASUS TUF\OneDrive\Documents)
+file_path="C:\Users\ASUS TUF\OneDrive\Documents\project 2.ifc"
+model=ifcopenshell.open(file_path)
 print("IFC file opened successfully")
 print("IFC schema:"model.schema)
 elements=model.by_type("IfcBuildingElement")
