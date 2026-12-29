@@ -15,4 +15,8 @@ for category in categories:
       "Description":element.Description
     })
 df=pd.DataFrame(data)
+df.to_csv("exports/building_elements.csv",index=False)
+print("Extraction completed!")
+print("Total elements:",len(df))
+print(df.head())
 
