@@ -1,7 +1,7 @@
 import ifcopenshell
 import pandas as pd
-model=ifcopenshell.open("sample_projects/house.ifc")
-categoreis=[
+model=ifcopenshell.open("C:\Users\ASUS TUF\OneDrive\Documents\project 2.ifc")
+categories=[
   "IfcWall","IfcSlab","IfcColumn","IfcBeam","IfcDoor"
 ]
 data=[]
