@@ -1,0 +1,18 @@
+import ifcopenshell
+import pandas as pd
+model=ifcopenshell.open("sample_projects/house.ifc")
+categoreis=[
+  "IfcWall","IfcSlab","IfcColumn","IfcBeam","IfcDoor"
+]
+data=[]
+for category in categories:
+  elements=model.by_type(category)
+  for element in elements:
+    data.append({
+      "Global_ID":element.GlobalId,
+      "Name":element.Name,
+      "Category":element.is_a(),
+      "Description":element.Description
+    })
+df=pd.DataFrame(data)
+
