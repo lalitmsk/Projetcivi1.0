@@ -19,3 +19,14 @@ print("\nQuantity Volume:")
 for quantity in first_set.Quantities:
     if quantity.is_a()=="IfcQuantityVolume":
         print(f"Name:{quantity.Name},Volume Value:{quantity.VolumeValue}")
+for relation in model.by_type("IfcRelDefinesByProperties"):
+    if relation.RelatingPropertyDefinition == first_set:
+     for element in relation.RelatedObjects:
+         print(f"Name:{element.Name},Type:{element.is_a()},GlobalId:{element.GlobalId}")
+for quantity in quantity_sets:
+    for relation in model.by_type("IfcRelDefinesByProperties"):
+        if relation.RelatingPropertyDefinition == quantity:
+            for element in relation.RelatedObjects:
+                print(f"Element{element.Name}")
+                for quantity in quantity.Quantities:
+                    print(quantity.Name,quantity.is_a())
