@@ -21,3 +21,18 @@ for relation in relationships:
             else:
                 value=None
             print(f"Quantity Name:{quantity.Name},Type:{quantity.is_a()},Value:{round(value,2) if value is not None else 'N/A'}")
+
+quantity_data=[]
+record = {
+    "element_name": element.Name,
+    "global_id": element.GlobalId,
+    "quantity_set": quantity_set.Name,
+    "quantity_name": quantity.Name,
+    "quantity_type": quantity.is_a(),
+    "value": value
+}
+
+quantity_data.append(record)
+print("Total Quantity Records:", len(quantity_data))
+for records in quantity_data[0:5]:
+    print(records)
