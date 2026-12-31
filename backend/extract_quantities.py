@@ -1,5 +1,6 @@
 import ifcopenshell
 model = ifcopenshell.open(r"C:\Users\ASUS TUF\OneDrive\Documents\project 2.ifc")
+quantity_data=[]
 elements=model.by_type("IfcBuildingElement")
 print("Total Elements:",len(elements))
 for element in elements[0:5]:
@@ -22,17 +23,26 @@ for relation in relationships:
                 value=None
             print(f"Quantity Name:{quantity.Name},Type:{quantity.is_a()},Value:{round(value,2) if value is not None else 'N/A'}")
 
-quantity_data=[]
-record = {
+        record = {
     "element_name": element.Name,
     "global_id": element.GlobalId,
     "quantity_set": quantity_set.Name,
     "quantity_name": quantity.Name,
     "quantity_type": quantity.is_a(),
-    "value": value
-}
+    "value": value}
 
-quantity_data.append(record)
+
+        quantity_data.append(record)
 print("Total Quantity Records:", len(quantity_data))
 for records in quantity_data[0:5]:
     print(records)
+print("\nQuantity Type Summary:")
+
+for quantity_type in set(
+    record["quantity_type"] for record in quantity_data
+):
+    count = sum(
+        1 for record in quantity_data
+        if record["quantity_type"] == quantity_type
+    )
+    print(quantity_type, count)
