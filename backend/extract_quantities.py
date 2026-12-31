@@ -12,4 +12,12 @@ for relation in relationships:
         for element in relation.RelatedObjects:
             print(f"Name:{element.Name},Type:{element.is_a()}")
         for quantity in quantity_set.Quantities:
-            print(f"Quantity Name:{quantity.Name},Quantity Type:{quantity.is_a()}")
+            if quantity.is_a()=="IfcQuantityLength":
+                value=quantity.LengthValue
+            elif quantity.is_a()=="IfcQuantityArea":
+                value=quantity.AreaValue
+            elif quantity.is_a()=="IfcQuantityVolume":
+                value=quantity.VolumeValue
+            else:
+                value=None
+            print(f"Quantity Name:{quantity.Name},Type:{quantity.is_a()},Value:{value}")
