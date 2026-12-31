@@ -20,4 +20,4 @@ for relation in relationships:
                 value=quantity.VolumeValue
             else:
                 value=None
-            print(f"Quantity Name:{quantity.Name},Type:{quantity.is_a()},Value:{value}")
+            print(f"Quantity Name:{quantity.Name},Type:{quantity.is_a()},Value:{round(value,2) if value is not None else 'N/A'}")
