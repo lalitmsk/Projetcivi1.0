@@ -20,7 +20,7 @@ for relation in relationships:
                     value=quantity.VolumeValue
                   elif quantity.is_a()=="IfcPhysicalComplexQuantity":
                     for sub_quantity in quantity.HasQuantities:
-                        sub_vlaue=None
+                        sub_value= sub_quantity.LengthValue
                         if sub_quantity.is_a()=="IfcQuantityLength":
                             sub_value=sub_quantity.LengthValue
                         elif sub_quantity.is_a()=="IfcQuantityArea":
@@ -34,7 +34,7 @@ for relation in relationships:
                                  "Quantity_set": quantity_set.Name,
                                  "Quantity_name": quantity.Name,
                                  "Quantity_type": quantity.is_a(),
-                                 "Value": value
+                                 "Value": sub_value
                                  }
                         quantity_data.append(record)
                         print(f"Complex Quantity Records: {quantity.Name},Sub Quantity:{sub_quantity.Name},Value:{sub_value}")
@@ -50,7 +50,7 @@ for relation in relationships:
                                   }
                         quantity_data.append(record)
                         print(
-                                      f"Quantity Name:{quanity.Name}"
+                                      f"Quantity Name:{quantity.Name}"
                                       f"Quantity Type:{quantity.is_a()}"
                                       f"Value:{round(value, 2) if value is not None else 'N/A'}"
                                   )
@@ -67,3 +67,10 @@ for quantity_type in set(
         if record["Quantity_type"] == quantity_type
     )
     print(quantity_type, count)
+    print("\nFirst 10 Extracted Records:")
+    for record in quantity_data[0:10]:
+        print(record)
+    print("\nAll Quantity Types:")
+    for record in quantity_data:
+        print(record["Quantity_type"])
+        
