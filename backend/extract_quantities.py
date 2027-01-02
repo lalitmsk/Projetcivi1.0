@@ -1,4 +1,5 @@
 import ifcopenshell
+import pandas as pd
 model = ifcopenshell.open(r"C:\Users\ASUS TUF\OneDrive\Documents\project 2.ifc")
 quantity_data=[]
 elements=model.by_type("IfcBuildingElement")
@@ -73,4 +74,6 @@ for quantity_type in set(
     print("\nAll Quantity Types:")
     for record in quantity_data:
         print(record["Quantity_type"])
+    df=pd.DataFrame(quantity_data)
+    df.to_csv("quantity_data.csv",index=False)
         
